@@ -9,12 +9,10 @@
 #include "../../LIB/BIT_MATH.h"
 #include "../../LIB/STD_TYPES.h"
 
-void GPIO_PinMode(u8 reg, u8 pin, u8 mode) {
+void GPIO_PinMode(u8 reg, u8 pin, u8 mode){
 	if ((reg == PORTA) & (pin == 13 | pin == 14 | pin ==15)){
-		break;
 	}
 	if ((reg == PORTB) & (pin == 4 | pin ==3)){
-		break;
 	}
 	switch (reg) {
 	case PORTA:
@@ -34,10 +32,8 @@ void GPIO_PinMode(u8 reg, u8 pin, u8 mode) {
 
 void GPIO_SetOutputType(u8 reg,u8 pin,u8 type){
 	if ((reg == PORTA) & (pin == 13 | pin == 14 | pin ==15)){
-		break;
 	}
 	if ((reg == PORTB) & (pin == 4 | pin ==3)){
-		break;
 	}
 	if (type == GPIO_OUTPUT_PUSHPULL){
 		switch(reg){
@@ -74,10 +70,8 @@ void GPIO_SetOutputType(u8 reg,u8 pin,u8 type){
 
 void GPIO_SetPullType(u8 reg ,u8 pin ,u8 mode){
 	if ((reg == PORTA) & (pin == 13 | pin == 14 | pin ==15)){
-		break;
 	}
 	if ((reg == PORTB) & (pin == 4 | pin ==3)){
-		break;
 	}
 	switch(reg){
 	case PORTA:
@@ -99,10 +93,8 @@ void GPIO_SetPullType(u8 reg ,u8 pin ,u8 mode){
 
 void GPIO_SetOutputSpeed(u8 reg ,u8 pin ,u8 speed){
 	if ((reg == PORTA) & (pin == 13 | pin == 14 | pin ==15)){
-		break;
 	}
 	if ((reg == PORTB) & (pin == 4 | pin ==3)){
-		break;
 	}
 	switch(reg){
 	case PORTA:
@@ -125,10 +117,8 @@ void GPIO_SetOutputSpeed(u8 reg ,u8 pin ,u8 speed){
 
 void GPIO_DigitalWrite(u8 reg, u8 pin, u8 state) {
 	if ((reg == PORTA) & (pin == 13 | pin == 14 | pin ==15)){
-		break;
 	}
 	if ((reg == PORTB) & (pin == 4 | pin ==3)){
-		break;
 	}
 	switch (reg) {
 		case PORTA:
@@ -163,11 +153,9 @@ void GPIO_DigitalWrite(u8 reg, u8 pin, u8 state) {
 u8 GPIO_DigitalRead(u8 reg,u8 pin){
 	if ((reg == PORTA) & (pin == 13 | pin == 14 | pin ==15)){
 		return ERROR;
-		break;
 	}
 	if ((reg == PORTB) & (pin == 4 | pin ==3)){
 		return ERROR;
-		break;
 	}
 	switch (reg){
 	case PORTA:
@@ -226,7 +214,7 @@ void GPIO_SetAlternateFunc(u8 reg, u8 pin ,u8 AltFunc){
 }
 
 
-void GPIO_Init(GPIO_PINConfig PIN){
+void GPIO_Init(GPIO_PINConfig* PIN){
 	GPIO_PinMode(PIN->Port,PIN->Pin,  PIN->Mode);
 	GPIO_SetOutputType(PIN->Port,PIN->Pin,PIN->OutputType);
 	GPIO_SetPullType(PIN->Port,PIN->Pin,PIN->Pulltype);

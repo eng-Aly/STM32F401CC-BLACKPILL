@@ -21,10 +21,11 @@ void NVIC_CHANGE_TO_PENDING_INT(u8 pos){
 void NVIC_REMOVE_PENDING_INT(u8 pos){
 	set_bit(NVIC->ICPR[pos/32],pos%32);
 }
+/*
 u8 NVIC_GET_ACTIVE_FLAG(u8 pos){
     return get_bit(NVIC->IABR[pos/32],pos%32);
 }
-
+*/
 void NVIC_SET_GROUP_PRIORITY(NVIC_GROUP Group_Priority ){
 	 NVIC_GROUP_PRIORITY_GLOBAL = Group_Priority;
 	 *SCB_AIRCR=VECTKEY | Group_Priority;

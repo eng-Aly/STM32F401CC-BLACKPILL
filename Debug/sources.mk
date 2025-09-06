@@ -32,6 +32,8 @@ src/MCAL/EXTI \
 src/MCAL/GPIO \
 src/MCAL/NVIC \
 src/MCAL/RCC \
+src/MCAL/SPI \
+src/MCAL/USART \
 src/RTOS \
 system/src/cmsis \
 system/src/cortexm \

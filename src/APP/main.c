@@ -25,7 +25,6 @@
  * OTHER DEALINGS IN THE SOFTWARE.
  */
 
-// ----------------------------------------------------------------------------
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -33,42 +32,78 @@
 #include "../LIB/STD_TYPES.h"
 #include "../MCAL/RCC/RCC_Interface.h"
 #include "../MCAL/GPIO/GPIO_Interface.h"
-// ----------------------------------------------------------------------------
-//
-// Standalone STM32F4 empty sample (trace via DEBUG).
-//
-// Trace support is enabled by adding the TRACE macro definition.
-// By default the trace messages are forwarded to the DEBUG output,
-// but can be rerouted to any device or completely suppressed, by
-// changing the definitions required in system/src/diag/trace_impl.c
-// (currently OS_USE_TRACE_ITM, OS_USE_TRACE_SEMIHOSTING_DEBUG/_STDOUT).
-//
-
-// ----- main() ---------------------------------------------------------------
-
-// Sample pragmas to cope with warnings. Please note the related line at
-// the end of this function, used to pop the compiler diagnostics status.
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #pragma GCC diagnostic ignored "-Wmissing-declarations"
 #pragma GCC diagnostic ignored "-Wreturn-type"
 
 
-#define delay_Ms(t)            for(u32 i=0; i<t*4000;i++);  
+#define delay_Ms(t)            for(u32 i=0; i<t*4000;i++);
+
+GPIO_PINConfig PB0 = {
+	PORTB,
+	0,
+	GPIO_OUTPUT,
+	GPIO_OUTPUT_PUSHPULL,
+	MEDIUM_SPEED,
+	NOPULL,
+	0b0000
+};
+GPIO_PINConfig PB1 = {
+	PORTB,
+	1,
+	GPIO_OUTPUT,
+	GPIO_OUTPUT_PUSHPULL,
+	MEDIUM_SPEED,
+	NOPULL,
+	0b0000
+};
+GPIO_PINConfig PB2 = {
+	PORTB,
+	2,
+	GPIO_OUTPUT,
+	GPIO_OUTPUT_PUSHPULL,
+	MEDIUM_SPEED,
+	NOPULL,
+	0b0000
+};
+
+#define REDLED                        0
+#define YELLOWLED                     1
+#define GREENLED                      2
 
 
-int
-main(int argc, char* argv[])
-{
-  // At this stage the system clock should have already been configured
-  // at high speed.
-
-  // Infinite loop
-  while (1)
-    {
-       // Add your code here.
-    }
+void setup(){
+	RCC_Init();
+	RCC_Enable(RCC_AHB1,RCC_GPIOA);
+	GPIO_Init(&PB1);
+	GPIO_Init(&PB2);
+	GPIO_Init(&PB0);
 }
+void loop(){
+	GPIO_DigitalWrite(PORTA,2,HIGH);
+
+	GPIO_DigitalWrite(PORTA,0,HIGH);
+	GPIO_DigitalWrite(PORTA,2,HIGH);
+	delay_Ms(2000);
+	GPIO_DigitalWrite(PORTA,1,HIGH);
+	GPIO_DigitalWrite(PORTA,0,LOW);
+	GPIO_DigitalWrite(PORTA,1,HIGH);
+	delay_Ms(2000);
+	GPIO_DigitalWrite(PORTA,1,LOW);
+	GPIO_DigitalWrite(PORTA,2,HIGH);
+	delay_Ms(2000);
+	GPIO_DigitalWrite(PORTA,2,LOW);
+}
+
+int main(){
+	setup();
+	GPIO_DigitalWrite(PORTB,2,HIGH);
+	GPIO_DigitalWrite(PORTB,1,HIGH);
+	GPIO_DigitalWrite(PORTB,0,HIGH);
+
+}
+
 
 #pragma GCC diagnostic pop
 

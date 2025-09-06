@@ -41,7 +41,7 @@ RTOS_Errors RTOS_SuspendedTask(u8 priority){
 		return TASK_ALREADY_SUSPENDED;
 	}
 }
-
+/*
 RTOS_Errors RTOS_DeleteTask(u8 priority){
 	if (priority >= SYSTEM_TASKS_NUMBER | priority <0){
 		return OUT_OF_RANGE;
@@ -52,6 +52,7 @@ RTOS_Errors RTOS_DeleteTask(u8 priority){
 	TASK_SYSTEM[priority].periodicity=(void) {0};
 	return RTOS_OK;
 }
+*/
 
 RTOS_Errors RTOS_ResumeTask(u8 priority){
 	if (priority >= SYSTEM_TASKS_NUMBER | priority <0){

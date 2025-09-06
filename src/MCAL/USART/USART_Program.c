@@ -118,7 +118,7 @@ void USART_Async_Write_Data(u8 USART_NUM,u8 Data){
 		break;
 	}
 }
-
+/*
 void USART_Async_Read_Data(u8 USART_NUM,u8 *Data){
 	switch (USART_NUM)
 	{
@@ -146,7 +146,7 @@ void USART_Async_Read_Data(u8 USART_NUM,u8 *Data){
 	default:
 		break;
 	}
-}
+}*/
 
 
 

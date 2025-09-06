@@ -8,7 +8,7 @@
 
 #include "SPI_Interface.h"
 
-
+/*
   void SPI_Init(u8 SPI_NUM){
   switch (SPI_NUM)
   {
@@ -157,3 +157,4 @@
         break;
     }
 }
+*/

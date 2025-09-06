@@ -8,6 +8,8 @@
 #ifndef MCAL_GPIO_GPIO_PRIVATE_H_
 #define MCAL_GPIO_GPIO_PRIVATE_H_
 
+#include "../../LIB/STD_TYPES.h"
+
 typedef struct{
 	u32 MODER;
 	u32 OTYPER;
@@ -22,9 +24,9 @@ typedef struct{
 
 
 /*GPIO REGIGSTERS*/
-#define GPIO_PORTA_BASEADDRESS      0x40020000
-#define GPIO_PORTB_BASEADDRESS      0x40020400
-#define GPIO_PORTC_BASEADDRESS      0x40020800
+#define GPIO_PORTA_BASEADDRESS      0x40020000U
+#define GPIO_PORTB_BASEADDRESS      0x40020400U
+#define GPIO_PORTC_BASEADDRESS      0x40020800U
 
 
 #define GPIO_PORTA                  ((volatile GPIO_Memory*)(GPIO_PORTA_BASEADDRESS))

@@ -14,6 +14,8 @@ RM := rm -rf
 -include system/src/cortexm/subdir.mk
 -include system/src/cmsis/subdir.mk
 -include src/RTOS/subdir.mk
+-include src/MCAL/USART/subdir.mk
+-include src/MCAL/SPI/subdir.mk
 -include src/MCAL/RCC/subdir.mk
 -include src/MCAL/NVIC/subdir.mk
 -include src/MCAL/GPIO/subdir.mk
