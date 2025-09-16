@@ -3090,7 +3090,7 @@ Discarded input sections
  .data          0x00000000        0x0 ./src/MCAL/GPIO/GPIO_Program.o
  .bss           0x00000000        0x0 ./src/MCAL/GPIO/GPIO_Program.o
  .text.GPIO_DigitalRead
-                0x00000000       0x78 ./src/MCAL/GPIO/GPIO_Program.o
+                0x00000000       0x60 ./src/MCAL/GPIO/GPIO_Program.o
  .debug_macro   0x00000000      0xa6c ./src/MCAL/GPIO/GPIO_Program.o
  .debug_macro   0x00000000       0x58 ./src/MCAL/GPIO/GPIO_Program.o
  .group         0x00000000        0xc ./src/MCAL/EXTI/EXTI_Program.o
@@ -3338,7 +3338,6 @@ Discarded input sections
  .text          0x00000000        0x0 ./src/APP/main.o
  .data          0x00000000        0x0 ./src/APP/main.o
  .bss           0x00000000        0x0 ./src/APP/main.o
- .text.loop     0x00000000       0x88 ./src/APP/main.o
  .debug_macro   0x00000000      0xa6c ./src/APP/main.o
  .debug_macro   0x00000000       0x22 ./src/APP/main.o
  .debug_macro   0x00000000       0x52 ./src/APP/main.o
@@ -3378,7 +3377,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x58 ./src/APP/main.o
  .debug_macro   0x00000000       0x8e ./src/APP/main.o
  .debug_macro   0x00000000       0x16 ./src/APP/main.o
- .debug_macro   0x00000000       0x88 ./src/APP/main.o
+ .debug_macro   0x00000000       0xe8 ./src/APP/main.o
  .debug_macro   0x00000000       0x2e ./src/APP/main.o
  .group         0x00000000        0xc ./src/APP/stm32f4xx_hal_msp.o
  .group         0x00000000        0xc ./src/APP/stm32f4xx_hal_msp.o
@@ -3670,7 +3669,7 @@ END GROUP
                 0x2000fc00                __Main_Stack_Limit = (__stack - __Main_Stack_Size)
                 [!provide]                PROVIDE (_Main_Stack_Limit, __Main_Stack_Limit)
                 0x00000100                _Minimum_Stack_Size = 0x100
-                0x20000130                PROVIDE (_Heap_Begin, _end_noinit)
+                0x20000148                PROVIDE (_Heap_Begin, _end_noinit)
                 0x2000fc00                PROVIDE (_Heap_Limit, (__stack - __Main_Stack_Size))
 
 .isr_vector     0x08000000      0x3f4
@@ -3762,16 +3761,16 @@ END GROUP
 
 .inits          0x080003f4       0x28
                 0x080003f4                __data_regions_array_start = .
-                0x080003f4        0x4 LONG 0x80020b8 LOADADDR (.data)
+                0x080003f4        0x4 LONG 0x80021a8 LOADADDR (.data)
                 0x080003f8        0x4 LONG 0x20000000 ADDR (.data)
-                0x080003fc        0x4 LONG 0x20000090 (ADDR (.data) + SIZEOF (.data))
-                0x08000400        0x4 LONG 0x80020b8 LOADADDR (.data_CCMRAM)
+                0x080003fc        0x4 LONG 0x200000a8 (ADDR (.data) + SIZEOF (.data))
+                0x08000400        0x4 LONG 0x80021a8 LOADADDR (.data_CCMRAM)
                 0x08000404        0x4 LONG 0x10000000 ADDR (.data_CCMRAM)
                 0x08000408        0x4 LONG 0x10000000 (ADDR (.data_CCMRAM) + SIZEOF (.data_CCMRAM))
                 0x0800040c                __data_regions_array_end = .
                 0x0800040c                __bss_regions_array_start = .
-                0x0800040c        0x4 LONG 0x20000090 ADDR (.bss)
-                0x08000410        0x4 LONG 0x20000130 (ADDR (.bss) + SIZEOF (.bss))
+                0x0800040c        0x4 LONG 0x200000a8 ADDR (.bss)
+                0x08000410        0x4 LONG 0x20000148 (ADDR (.bss) + SIZEOF (.bss))
                 0x08000414        0x4 LONG 0x10000000 ADDR (.bss_CCMRAM)
                 0x08000418        0x4 LONG 0x10000000 (ADDR (.bss_CCMRAM) + SIZEOF (.bss_CCMRAM))
                 0x0800041c                __bss_regions_array_end = .
@@ -3797,7 +3796,7 @@ END GROUP
 .flashtext
  *(.flashtext .flashtext.*)
 
-.text           0x08000420     0x1c97
+.text           0x08000420     0x1d87
  *(.text .text.*)
  .text.HAL_InitTick
                 0x08000420       0x2c ./system/src/stm32f4-hal/stm32f4xx_hal.o
@@ -3878,160 +3877,163 @@ END GROUP
                 0x08001070       0x70 ./src/MCAL/RCC/RCC_Program.o
                 0x08001070                RCC_Enable
  .text.GPIO_PinMode
-                0x080010e0       0x70 ./src/MCAL/GPIO/GPIO_Program.o
+                0x080010e0       0x8c ./src/MCAL/GPIO/GPIO_Program.o
                 0x080010e0                GPIO_PinMode
  .text.GPIO_SetOutputType
-                0x08001150       0x94 ./src/MCAL/GPIO/GPIO_Program.o
-                0x08001150                GPIO_SetOutputType
+                0x0800116c       0xb0 ./src/MCAL/GPIO/GPIO_Program.o
+                0x0800116c                GPIO_SetOutputType
  .text.GPIO_SetPullType
-                0x080011e4       0x70 ./src/MCAL/GPIO/GPIO_Program.o
-                0x080011e4                GPIO_SetPullType
+                0x0800121c       0x8c ./src/MCAL/GPIO/GPIO_Program.o
+                0x0800121c                GPIO_SetPullType
  .text.GPIO_SetOutputSpeed
-                0x08001254       0x70 ./src/MCAL/GPIO/GPIO_Program.o
-                0x08001254                GPIO_SetOutputSpeed
+                0x080012a8       0x8c ./src/MCAL/GPIO/GPIO_Program.o
+                0x080012a8                GPIO_SetOutputSpeed
  .text.GPIO_DigitalWrite
-                0x080012c4       0x98 ./src/MCAL/GPIO/GPIO_Program.o
-                0x080012c4                GPIO_DigitalWrite
+                0x08001334       0xa8 ./src/MCAL/GPIO/GPIO_Program.o
+                0x08001334                GPIO_DigitalWrite
  .text.GPIO_SetAlternateFunc
-                0x0800135c       0xe4 ./src/MCAL/GPIO/GPIO_Program.o
-                0x0800135c                GPIO_SetAlternateFunc
+                0x080013dc       0xe4 ./src/MCAL/GPIO/GPIO_Program.o
+                0x080013dc                GPIO_SetAlternateFunc
  .text.GPIO_Init
-                0x08001440       0x38 ./src/MCAL/GPIO/GPIO_Program.o
-                0x08001440                GPIO_Init
+                0x080014c0       0x38 ./src/MCAL/GPIO/GPIO_Program.o
+                0x080014c0                GPIO_Init
  .text.SystemClock_Config
-                0x08001478       0x98 ./src/APP/_initialize_hardware.o
-                0x08001478                SystemClock_Config
+                0x080014f8       0x98 ./src/APP/_initialize_hardware.o
+                0x080014f8                SystemClock_Config
  .text.__initialize_hardware
-                0x08001510       0x10 ./src/APP/_initialize_hardware.o
-                0x08001510                __initialize_hardware
- .text.setup    0x08001520       0x30 ./src/APP/main.o
-                0x08001520                setup
- .text.main     0x08001550       0x26 ./src/APP/main.o
-                0x08001550                main
+                0x08001590       0x10 ./src/APP/_initialize_hardware.o
+                0x08001590                __initialize_hardware
+ .text.setup    0x080015a0       0x54 ./src/APP/main.o
+                0x080015a0                setup
+ .text.loop     0x080015f4       0x68 ./src/APP/main.o
+                0x080015f4                loop
+ .text.main     0x0800165c        0xc ./src/APP/main.o
+                0x0800165c                main
  .text.HAL_MspInit
-                0x08001576        0x2 ./src/APP/stm32f4xx_hal_msp.o
-                0x08001576                HAL_MspInit
- .text.__errno  0x08001578        0xc d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-errno.o)
-                0x08001578                __errno
- .text          0x08001584       0x10 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-strlen.o)
-                0x08001584                strlen
+                0x08001668        0x2 ./src/APP/stm32f4xx_hal_msp.o
+                0x08001668                HAL_MspInit
+ *fill*         0x0800166a        0x2 
+ .text.__errno  0x0800166c        0xc d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-errno.o)
+                0x0800166c                __errno
+ .text          0x08001678       0x10 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-strlen.o)
+                0x08001678                strlen
  .text._vsnprintf_r
-                0x08001594       0x58 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-vsnprintf.o)
-                0x08001594                _vsniprintf_r
-                0x08001594                _vsnprintf_r
+                0x08001688       0x58 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-vsnprintf.o)
+                0x08001688                _vsniprintf_r
+                0x08001688                _vsnprintf_r
  .text.vsnprintf
-                0x080015ec       0x1c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-vsnprintf.o)
-                0x080015ec                vsniprintf
-                0x080015ec                vsnprintf
+                0x080016e0       0x1c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-vsnprintf.o)
+                0x080016e0                vsniprintf
+                0x080016e0                vsnprintf
  .text.__ssputs_r
-                0x08001608       0xb4 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-svfprintf.o)
-                0x08001608                __ssputs_r
+                0x080016fc       0xb4 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-svfprintf.o)
+                0x080016fc                __ssputs_r
  .text._svfprintf_r
-                0x080016bc      0x1ec d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-svfprintf.o)
-                0x080016bc                _svfiprintf_r
-                0x080016bc                _svfprintf_r
+                0x080017b0      0x1ec d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-svfprintf.o)
+                0x080017b0                _svfiprintf_r
+                0x080017b0                _svfprintf_r
  .text._printf_common
-                0x080018a8       0xea d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-vfprintf_i.o)
-                0x080018a8                _printf_common
- *fill*         0x08001992        0x2 
+                0x0800199c       0xea d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-vfprintf_i.o)
+                0x0800199c                _printf_common
+ *fill*         0x08001a86        0x2 
  .text._printf_i
-                0x08001994      0x224 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-vfprintf_i.o)
-                0x08001994                _printf_i
- *fill*         0x08001bb8        0x8 
- .text          0x08001bc0       0xa0 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-memchr.o)
-                0x08001bc0                memchr
- .text.memcpy   0x08001c60       0x16 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-memcpy-stub.o)
-                0x08001c60                memcpy
- .text.memmove  0x08001c76       0x32 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-memmove.o)
-                0x08001c76                memmove
- .text._free_r  0x08001ca8       0x9c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-freer.o)
-                0x08001ca8                _free_r
+                0x08001a88      0x224 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-vfprintf_i.o)
+                0x08001a88                _printf_i
+ *fill*         0x08001cac        0x4 
+ .text          0x08001cb0       0xa0 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-memchr.o)
+                0x08001cb0                memchr
+ .text.memcpy   0x08001d50       0x16 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-memcpy-stub.o)
+                0x08001d50                memcpy
+ .text.memmove  0x08001d66       0x32 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-memmove.o)
+                0x08001d66                memmove
+ .text._free_r  0x08001d98       0x9c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-freer.o)
+                0x08001d98                _free_r
  .text._malloc_r
-                0x08001d44       0xb4 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-mallocr.o)
-                0x08001d44                _malloc_r
+                0x08001e34       0xb4 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-mallocr.o)
+                0x08001e34                _malloc_r
  .text._realloc_r
-                0x08001df8       0x4c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-reallocr.o)
-                0x08001df8                _realloc_r
- .text._sbrk_r  0x08001e44       0x20 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-sbrkr.o)
-                0x08001e44                _sbrk_r
+                0x08001ee8       0x4c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-reallocr.o)
+                0x08001ee8                _realloc_r
+ .text._sbrk_r  0x08001f34       0x20 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-sbrkr.o)
+                0x08001f34                _sbrk_r
  .text.__malloc_lock
-                0x08001e64        0x2 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-mlock.o)
-                0x08001e64                __malloc_lock
+                0x08001f54        0x2 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-mlock.o)
+                0x08001f54                __malloc_lock
  .text.__malloc_unlock
-                0x08001e66        0x2 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-mlock.o)
-                0x08001e66                __malloc_unlock
+                0x08001f56        0x2 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-mlock.o)
+                0x08001f56                __malloc_unlock
  .text._malloc_usable_size_r
-                0x08001e68       0x10 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-msizer.o)
-                0x08001e68                _malloc_usable_size_r
+                0x08001f58       0x10 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-msizer.o)
+                0x08001f58                _malloc_usable_size_r
  *(.rodata .rodata.* .constdata .constdata.*)
  .rodata.HAL_NVIC_SetPriorityGrouping.str1.4
-                0x08001e78       0x31 ./system/src/stm32f4-hal/stm32f4xx_hal_cortex.o
- *fill*         0x08001ea9        0x3 
+                0x08001f68       0x31 ./system/src/stm32f4-hal/stm32f4xx_hal_cortex.o
+ *fill*         0x08001f99        0x3 
  .rodata.APBAHBPrescTable
-                0x08001eac       0x10 ./system/src/stm32f4-hal/stm32f4xx_hal_rcc.o
-                0x08001eac                APBAHBPrescTable
+                0x08001f9c       0x10 ./system/src/stm32f4-hal/stm32f4xx_hal_rcc.o
+                0x08001f9c                APBAHBPrescTable
  .rodata.HAL_RCC_OscConfig.str1.4
-                0x08001ebc       0x2e ./system/src/stm32f4-hal/stm32f4xx_hal_rcc.o
- *fill*         0x08001eea        0x2 
+                0x08001fac       0x2e ./system/src/stm32f4-hal/stm32f4xx_hal_rcc.o
+ *fill*         0x08001fda        0x2 
  .rodata.abort.str1.4
-                0x08001eec       0x14 ./system/src/newlib/_exit.o
+                0x08001fdc       0x14 ./system/src/newlib/_exit.o
  .rodata.assert_failed.str1.4
-                0x08001f00       0x2b ./system/src/newlib/assert.o
+                0x08001ff0       0x2b ./system/src/newlib/assert.o
  .rodata.trace_puts.str1.4
-                0x08001f2b       0x2b ./system/src/diag/Trace.o
+                0x0800201b       0x2b ./system/src/diag/Trace.o
                                   0x2 (size before relaxing)
- *fill*         0x08001f2b        0x1 
+ *fill*         0x0800201b        0x1 
  .rodata.dumpExceptionStack.str1.4
-                0x08001f2c      0x11a ./system/src/cortexm/exception_handlers.o
- *fill*         0x08002046        0x2 
+                0x0800201c      0x11a ./system/src/cortexm/exception_handlers.o
+ *fill*         0x08002136        0x2 
  .rodata.str1.4
-                0x08002048       0x2c ./system/src/cortexm/exception_handlers.o
+                0x08002138       0x2c ./system/src/cortexm/exception_handlers.o
                                  0x2a (size before relaxing)
  .rodata.AHBPrescTable
-                0x08002074       0x10 ./system/src/cmsis/system_stm32f4xx.o
-                0x08002074                AHBPrescTable
+                0x08002164       0x10 ./system/src/cmsis/system_stm32f4xx.o
+                0x08002164                AHBPrescTable
  .rodata._svfprintf_r.str1.1
-                0x08002084       0x11 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-svfprintf.o)
+                0x08002174       0x11 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-svfprintf.o)
  .rodata._printf_i.str1.1
-                0x08002095       0x22 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-vfprintf_i.o)
+                0x08002185       0x22 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-vfprintf_i.o)
  *(vtable)
  *(.eh_frame*)
  *(.glue_7)
- .glue_7        0x080020b7        0x0 linker stubs
+ .glue_7        0x080021a7        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x080020b7        0x0 linker stubs
+ .glue_7t       0x080021a7        0x0 linker stubs
 
-.vfp11_veneer   0x080020b8        0x0
- .vfp11_veneer  0x080020b8        0x0 linker stubs
+.vfp11_veneer   0x080021a8        0x0
+ .vfp11_veneer  0x080021a8        0x0 linker stubs
 
-.v4_bx          0x080020b8        0x0
- .v4_bx         0x080020b8        0x0 linker stubs
+.v4_bx          0x080021a8        0x0
+ .v4_bx         0x080021a8        0x0 linker stubs
 
-.iplt           0x080020b8        0x0
- .iplt          0x080020b8        0x0 ./system/src/stm32f4-hal/stm32f4xx_hal.o
+.iplt           0x080021a8        0x0
+ .iplt          0x080021a8        0x0 ./system/src/stm32f4-hal/stm32f4xx_hal.o
 
-.rel.dyn        0x080020b8        0x0
- .rel.iplt      0x080020b8        0x0 ./system/src/stm32f4-hal/stm32f4xx_hal.o
+.rel.dyn        0x080021a8        0x0
+ .rel.iplt      0x080021a8        0x0 ./system/src/stm32f4-hal/stm32f4xx_hal.o
 
 .ARM.extab
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x080020b8                . = ALIGN (0x4)
-                0x080020b8                __exidx_start = .
+                0x080021a8                . = ALIGN (0x4)
+                0x080021a8                __exidx_start = .
 
 .ARM.exidx
  *(.ARM.exidx* .gnu.linkonce.armexidx.*)
-                0x080020b8                __exidx_end = .
-                0x080020b8                . = ALIGN (0x4)
-                0x080020b8                _etext = .
-                0x080020b8                __etext = .
+                0x080021a8                __exidx_end = .
+                0x080021a8                . = ALIGN (0x4)
+                0x080021a8                _etext = .
+                0x080021a8                __etext = .
 
-.data_CCMRAM    0x10000000        0x0 load address 0x080020b8
+.data_CCMRAM    0x10000000        0x0 load address 0x080021a8
  FILL mask 0xff
  *(.data.CCMRAM .data.CCMRAM.*)
                 0x10000000                . = ALIGN (0x4)
-                0x080020b8                _sidata = LOADADDR (.data)
+                0x080021a8                _sidata = LOADADDR (.data)
 
-.data           0x20000000       0x90 load address 0x080020b8
+.data           0x20000000       0xa8 load address 0x080021a8
  FILL mask 0xff
                 0x20000000                _sdata = .
                 0x20000000                __data_start__ = .
@@ -4052,68 +4054,77 @@ END GROUP
  .data.PB2      0x20000020        0x7 ./src/APP/main.o
                 0x20000020                PB2
  *fill*         0x20000027        0x1 ff
+ .data.PB7      0x20000028        0x7 ./src/APP/main.o
+                0x20000028                PB7
+ *fill*         0x2000002f        0x1 ff
+ .data.PB8      0x20000030        0x7 ./src/APP/main.o
+                0x20000030                PB8
+ *fill*         0x20000037        0x1 ff
+ .data.PB9      0x20000038        0x7 ./src/APP/main.o
+                0x20000038                PB9
+ *fill*         0x2000003f        0x1 ff
  .data._impure_ptr
-                0x20000028        0x4 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-impure.o)
-                0x20000028                _impure_ptr
+                0x20000040        0x4 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-impure.o)
+                0x20000040                _impure_ptr
  .data.impure_data
-                0x2000002c       0x60 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-impure.o)
+                0x20000044       0x60 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-impure.o)
  *(.data_end .data_end.*)
- .data_end      0x2000008c        0x4 ./system/src/newlib/_startup.o
-                0x20000090                . = ALIGN (0x4)
-                0x20000090                _edata = .
-                0x20000090                __data_end__ = .
+ .data_end      0x200000a4        0x4 ./system/src/newlib/_startup.o
+                0x200000a8                . = ALIGN (0x4)
+                0x200000a8                _edata = .
+                0x200000a8                __data_end__ = .
 
-.igot.plt       0x20000090        0x0 load address 0x08002148
- .igot.plt      0x20000090        0x0 ./system/src/stm32f4-hal/stm32f4xx_hal.o
+.igot.plt       0x200000a8        0x0 load address 0x08002250
+ .igot.plt      0x200000a8        0x0 ./system/src/stm32f4-hal/stm32f4xx_hal.o
 
 .bss_CCMRAM     0x10000000        0x0
  *(.bss.CCMRAM .bss.CCMRAM.*)
 
-.bss            0x20000090       0xa0
-                0x20000090                __bss_start__ = .
-                0x20000090                _sbss = .
+.bss            0x200000a8       0xa0
+                0x200000a8                __bss_start__ = .
+                0x200000a8                _sbss = .
  *(.bss_begin .bss_begin.*)
- .bss_begin     0x20000090        0x4 ./system/src/newlib/_startup.o
+ .bss_begin     0x200000a8        0x4 ./system/src/newlib/_startup.o
  *(.bss .bss.*)
  .bss.current_heap_end.3961
-                0x20000094        0x4 ./system/src/newlib/_sbrk.o
+                0x200000ac        0x4 ./system/src/newlib/_sbrk.o
  .bss.name.4309
-                0x20000098        0x1 ./system/src/newlib/_syscalls.o
- *fill*         0x20000099        0x3 
- .bss.buf.5205  0x2000009c       0x80 ./system/src/diag/Trace.o
+                0x200000b0        0x1 ./system/src/newlib/_syscalls.o
+ *fill*         0x200000b1        0x3 
+ .bss.buf.5205  0x200000b4       0x80 ./system/src/diag/Trace.o
  .bss.__malloc_free_list
-                0x2000011c        0x4 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-mallocr.o)
-                0x2000011c                __malloc_free_list
+                0x20000134        0x4 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-mallocr.o)
+                0x20000134                __malloc_free_list
  .bss.__malloc_sbrk_start
-                0x20000120        0x4 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-mallocr.o)
-                0x20000120                __malloc_sbrk_start
+                0x20000138        0x4 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-mallocr.o)
+                0x20000138                __malloc_sbrk_start
  *(COMMON)
- COMMON         0x20000124        0x4 ./system/src/stm32f4-hal/stm32f4xx_hal.o
-                0x20000124                uwTick
- COMMON         0x20000128        0x4 ./system/src/newlib/_syscalls.o
-                0x20000128                errno
+ COMMON         0x2000013c        0x4 ./system/src/stm32f4-hal/stm32f4xx_hal.o
+                0x2000013c                uwTick
+ COMMON         0x20000140        0x4 ./system/src/newlib/_syscalls.o
+                0x20000140                errno
  *(.bss_end .bss_end.*)
- .bss_end       0x2000012c        0x4 ./system/src/newlib/_startup.o
-                0x20000130                . = ALIGN (0x4)
-                0x20000130                __bss_end__ = .
-                0x20000130                _ebss = .
+ .bss_end       0x20000144        0x4 ./system/src/newlib/_startup.o
+                0x20000148                . = ALIGN (0x4)
+                0x20000148                __bss_end__ = .
+                0x20000148                _ebss = .
 
 .noinit_CCMRAM
  *(.noinit.CCMRAM .noinit.CCMRAM.*)
 
-.noinit         0x20000130        0x0
-                0x20000130                _noinit = .
+.noinit         0x20000148        0x0
+                0x20000148                _noinit = .
  *(.noinit .noinit.*)
-                0x20000130                . = ALIGN (0x4)
-                0x20000130                _end_noinit = .
+                0x20000148                . = ALIGN (0x4)
+                0x20000148                _end_noinit = .
                 [!provide]                PROVIDE (end, _end_noinit)
                 [!provide]                PROVIDE (_end, _end_noinit)
                 [!provide]                PROVIDE (__end, _end_noinit)
                 [!provide]                PROVIDE (__end__, _end_noinit)
 
-._check_stack   0x20000130      0x100
-                0x20000230                . = (. + _Minimum_Stack_Size)
- *fill*         0x20000130      0x100 
+._check_stack   0x20000148      0x100
+                0x20000248                . = (. + _Minimum_Stack_Size)
+ *fill*         0x20000148      0x100 
 
 .b1text
  *(.b1text)
@@ -4308,7 +4319,7 @@ END GROUP
 .debug_pubnames
  *(.debug_pubnames)
 
-.debug_info     0x00000000     0xd4ba
+.debug_info     0x00000000     0xd4b3
  *(.debug_info .gnu.linkonce.wi.*)
  .debug_info    0x00000000     0x107e ./system/src/stm32f4-hal/stm32f4xx_hal.o
  .debug_info    0x0000107e     0x1863 ./system/src/stm32f4-hal/stm32f4xx_hal_cortex.o
@@ -4325,12 +4336,12 @@ END GROUP
  .debug_info    0x00009e9b      0xcfe ./system/src/cmsis/system_stm32f4xx.o
  .debug_info    0x0000ab99       0xca ./system/src/cmsis/vectors_stm32f401xc.o
  .debug_info    0x0000ac63      0x273 ./src/MCAL/RCC/RCC_Program.o
- .debug_info    0x0000aed6      0x375 ./src/MCAL/GPIO/GPIO_Program.o
- .debug_info    0x0000b24b      0xd34 ./src/APP/_initialize_hardware.o
- .debug_info    0x0000bf7f      0xc2c ./src/APP/main.o
- .debug_info    0x0000cbab      0x90f ./src/APP/stm32f4xx_hal_msp.o
+ .debug_info    0x0000aed6      0x37f ./src/MCAL/GPIO/GPIO_Program.o
+ .debug_info    0x0000b255      0xd34 ./src/APP/_initialize_hardware.o
+ .debug_info    0x0000bf89      0xc1b ./src/APP/main.o
+ .debug_info    0x0000cba4      0x90f ./src/APP/stm32f4xx_hal_msp.o
 
-.debug_abbrev   0x00000000     0x2977
+.debug_abbrev   0x00000000     0x2986
  *(.debug_abbrev)
  .debug_abbrev  0x00000000      0x32b ./system/src/stm32f4-hal/stm32f4xx_hal.o
  .debug_abbrev  0x0000032b      0x3f1 ./system/src/stm32f4-hal/stm32f4xx_hal_cortex.o
@@ -4347,12 +4358,12 @@ END GROUP
  .debug_abbrev  0x00001eff      0x216 ./system/src/cmsis/system_stm32f4xx.o
  .debug_abbrev  0x00002115       0x9d ./system/src/cmsis/vectors_stm32f401xc.o
  .debug_abbrev  0x000021b2       0xb5 ./src/MCAL/RCC/RCC_Program.o
- .debug_abbrev  0x00002267       0xf6 ./src/MCAL/GPIO/GPIO_Program.o
- .debug_abbrev  0x0000235d      0x22d ./src/APP/_initialize_hardware.o
- .debug_abbrev  0x0000258a      0x23c ./src/APP/main.o
- .debug_abbrev  0x000027c6      0x1b1 ./src/APP/stm32f4xx_hal_msp.o
+ .debug_abbrev  0x00002267      0x105 ./src/MCAL/GPIO/GPIO_Program.o
+ .debug_abbrev  0x0000236c      0x22d ./src/APP/_initialize_hardware.o
+ .debug_abbrev  0x00002599      0x23c ./src/APP/main.o
+ .debug_abbrev  0x000027d5      0x1b1 ./src/APP/stm32f4xx_hal_msp.o
 
-.debug_line     0x00000000     0x8611
+.debug_line     0x00000000     0x8668
  *(.debug_line)
  .debug_line    0x00000000      0xbbc ./system/src/stm32f4-hal/stm32f4xx_hal.o
  .debug_line    0x00000bbc      0xcb3 ./system/src/stm32f4-hal/stm32f4xx_hal_cortex.o
@@ -4369,12 +4380,12 @@ END GROUP
  .debug_line    0x00005e51      0xa5e ./system/src/cmsis/system_stm32f4xx.o
  .debug_line    0x000068af      0x10e ./system/src/cmsis/vectors_stm32f401xc.o
  .debug_line    0x000069bd       0xe6 ./src/MCAL/RCC/RCC_Program.o
- .debug_line    0x00006aa3      0x1b9 ./src/MCAL/GPIO/GPIO_Program.o
- .debug_line    0x00006c5c      0xa55 ./src/APP/_initialize_hardware.o
- .debug_line    0x000076b1      0x50a ./src/APP/main.o
- .debug_line    0x00007bbb      0xa56 ./src/APP/stm32f4xx_hal_msp.o
+ .debug_line    0x00006aa3      0x20e ./src/MCAL/GPIO/GPIO_Program.o
+ .debug_line    0x00006cb1      0xa55 ./src/APP/_initialize_hardware.o
+ .debug_line    0x00007706      0x50c ./src/APP/main.o
+ .debug_line    0x00007c12      0xa56 ./src/APP/stm32f4xx_hal_msp.o
 
-.debug_frame    0x00000000      0xd44
+.debug_frame    0x00000000      0xd50
  *(.debug_frame)
  .debug_frame   0x00000000      0x188 ./system/src/stm32f4-hal/stm32f4xx_hal.o
  .debug_frame   0x00000188      0x17c ./system/src/stm32f4-hal/stm32f4xx_hal_cortex.o
@@ -4391,24 +4402,24 @@ END GROUP
  .debug_frame   0x00000840       0x30 ./system/src/cmsis/system_stm32f4xx.o
  .debug_frame   0x00000870       0x20 ./system/src/cmsis/vectors_stm32f401xc.o
  .debug_frame   0x00000890       0x30 ./src/MCAL/RCC/RCC_Program.o
- .debug_frame   0x000008c0       0xc8 ./src/MCAL/GPIO/GPIO_Program.o
- .debug_frame   0x00000988       0x4c ./src/APP/_initialize_hardware.o
- .debug_frame   0x000009d4       0x58 ./src/APP/main.o
- .debug_frame   0x00000a2c       0x50 ./src/APP/stm32f4xx_hal_msp.o
- .debug_frame   0x00000a7c       0x20 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-errno.o)
- .debug_frame   0x00000a9c       0x4c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-vsnprintf.o)
- .debug_frame   0x00000ae8       0x90 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-svfprintf.o)
- .debug_frame   0x00000b78       0x60 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-vfprintf_i.o)
- .debug_frame   0x00000bd8       0x28 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-memcpy-stub.o)
- .debug_frame   0x00000c00       0x28 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-memmove.o)
- .debug_frame   0x00000c28       0x38 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-freer.o)
- .debug_frame   0x00000c60       0x2c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-mallocr.o)
- .debug_frame   0x00000c8c       0x3c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-reallocr.o)
- .debug_frame   0x00000cc8       0x2c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-sbrkr.o)
- .debug_frame   0x00000cf4       0x30 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-mlock.o)
- .debug_frame   0x00000d24       0x20 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-msizer.o)
+ .debug_frame   0x000008c0       0xd4 ./src/MCAL/GPIO/GPIO_Program.o
+ .debug_frame   0x00000994       0x4c ./src/APP/_initialize_hardware.o
+ .debug_frame   0x000009e0       0x58 ./src/APP/main.o
+ .debug_frame   0x00000a38       0x50 ./src/APP/stm32f4xx_hal_msp.o
+ .debug_frame   0x00000a88       0x20 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-errno.o)
+ .debug_frame   0x00000aa8       0x4c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-vsnprintf.o)
+ .debug_frame   0x00000af4       0x90 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-svfprintf.o)
+ .debug_frame   0x00000b84       0x60 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-vfprintf_i.o)
+ .debug_frame   0x00000be4       0x28 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-memcpy-stub.o)
+ .debug_frame   0x00000c0c       0x28 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-memmove.o)
+ .debug_frame   0x00000c34       0x38 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-freer.o)
+ .debug_frame   0x00000c6c       0x2c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-mallocr.o)
+ .debug_frame   0x00000c98       0x3c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-reallocr.o)
+ .debug_frame   0x00000cd4       0x2c d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-sbrkr.o)
+ .debug_frame   0x00000d00       0x30 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-mlock.o)
+ .debug_frame   0x00000d30       0x20 d:/iti advanced embedded/03- imt sdk/imt_sdk_win_64/winarm/armgcc/bin/../lib/gcc/arm-none-eabi/7.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libg_nano.a(lib_a-nano-msizer.o)
 
-.debug_str      0x00000000    0x73be1
+.debug_str      0x00000000    0x73ce7
  *(.debug_str)
  .debug_str     0x00000000    0x6fc73 ./system/src/stm32f4-hal/stm32f4xx_hal.o
                               0x700a7 (size before relaxing)
@@ -4440,16 +4451,16 @@ END GROUP
                                0x3898 (size before relaxing)
  .debug_str     0x000733a3      0x3d5 ./src/MCAL/RCC/RCC_Program.o
                                0x320d (size before relaxing)
- .debug_str     0x00073778      0x38e ./src/MCAL/GPIO/GPIO_Program.o
-                               0x3314 (size before relaxing)
- .debug_str     0x00073b06       0x35 ./src/APP/_initialize_hardware.o
+ .debug_str     0x00073778      0x494 ./src/MCAL/GPIO/GPIO_Program.o
+                               0x341a (size before relaxing)
+ .debug_str     0x00073c0c       0x35 ./src/APP/_initialize_hardware.o
                               0x6f933 (size before relaxing)
- .debug_str     0x00073b3b       0x65 ./src/APP/main.o
-                               0x8bfa (size before relaxing)
- .debug_str     0x00073ba0       0x41 ./src/APP/stm32f4xx_hal_msp.o
+ .debug_str     0x00073c41       0x65 ./src/APP/main.o
+                               0x8d00 (size before relaxing)
+ .debug_str     0x00073ca6       0x41 ./src/APP/stm32f4xx_hal_msp.o
                               0x6f684 (size before relaxing)
 
-.debug_loc      0x00000000     0x2152
+.debug_loc      0x00000000     0x1f64
  *(.debug_loc)
  .debug_loc     0x00000000       0x92 ./system/src/stm32f4-hal/stm32f4xx_hal.o
  .debug_loc     0x00000092      0x73b ./system/src/stm32f4-hal/stm32f4xx_hal_cortex.o
@@ -4463,8 +4474,8 @@ END GROUP
  .debug_loc     0x000013d5      0x291 ./system/src/cortexm/exception_handlers.o
  .debug_loc     0x00001666      0x13e ./system/src/cmsis/system_stm32f4xx.o
  .debug_loc     0x000017a4       0xd8 ./src/MCAL/RCC/RCC_Program.o
- .debug_loc     0x0000187c      0x879 ./src/MCAL/GPIO/GPIO_Program.o
- .debug_loc     0x000020f5       0x5d ./src/APP/main.o
+ .debug_loc     0x0000187c      0x68b ./src/MCAL/GPIO/GPIO_Program.o
+ .debug_loc     0x00001f07       0x5d ./src/APP/main.o
 
 .debug_macinfo
  *(.debug_macinfo)
@@ -4503,7 +4514,7 @@ OUTPUT(STM32F401CC-BLACKPILL.elf elf32-littlearm)
  .debug_ranges  0x000004b0       0x20 ./src/APP/main.o
  .debug_ranges  0x000004d0       0x28 ./src/APP/stm32f4xx_hal_msp.o
 
-.debug_macro    0x00000000    0x152bc
+.debug_macro    0x00000000    0x1531c
  .debug_macro   0x00000000      0x532 ./system/src/stm32f4-hal/stm32f4xx_hal.o
  .debug_macro   0x00000532      0xa6c ./system/src/stm32f4-hal/stm32f4xx_hal.o
  .debug_macro   0x00000f9e      0x289 ./system/src/stm32f4-hal/stm32f4xx_hal.o
@@ -4629,8 +4640,8 @@ OUTPUT(STM32F401CC-BLACKPILL.elf elf32-littlearm)
  .debug_macro   0x000144e2       0x8e ./src/MCAL/RCC/RCC_Program.o
  .debug_macro   0x00014570       0x16 ./src/MCAL/RCC/RCC_Program.o
  .debug_macro   0x00014586       0x4c ./src/MCAL/GPIO/GPIO_Program.o
- .debug_macro   0x000145d2       0x88 ./src/MCAL/GPIO/GPIO_Program.o
- .debug_macro   0x0001465a       0x2e ./src/MCAL/GPIO/GPIO_Program.o
- .debug_macro   0x00014688      0x4e4 ./src/APP/_initialize_hardware.o
- .debug_macro   0x00014b6c      0x26c ./src/APP/main.o
- .debug_macro   0x00014dd8      0x4e4 ./src/APP/stm32f4xx_hal_msp.o
+ .debug_macro   0x000145d2       0xe8 ./src/MCAL/GPIO/GPIO_Program.o
+ .debug_macro   0x000146ba       0x2e ./src/MCAL/GPIO/GPIO_Program.o
+ .debug_macro   0x000146e8      0x4e4 ./src/APP/_initialize_hardware.o
+ .debug_macro   0x00014bcc      0x26c ./src/APP/main.o
+ .debug_macro   0x00014e38      0x4e4 ./src/APP/stm32f4xx_hal_msp.o

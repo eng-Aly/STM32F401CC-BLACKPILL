@@ -10,10 +10,11 @@
 #include "../../LIB/STD_TYPES.h"
 
 void GPIO_PinMode(u8 reg, u8 pin, u8 mode){
-	if ((reg == PORTA) & (pin == 13 | pin == 14 | pin ==15)){
+	if ((reg == PORTA) && (pin == 13 || pin == 14 || pin ==15)){
 	}
-	if ((reg == PORTB) & (pin == 4 | pin ==3)){
+	else if ((reg == PORTB) && (pin == 4 || pin ==3)){
 	}
+	else{
 	switch (reg) {
 	case PORTA:
 		GPIO_PORTA->MODER &= ~(0b11 << (pin * 2));
@@ -28,13 +29,16 @@ void GPIO_PinMode(u8 reg, u8 pin, u8 mode){
 		GPIO_PORTC->MODER |= (mode << (pin * 2));
 		break;
 	}
+	}
+
 }
 
 void GPIO_SetOutputType(u8 reg,u8 pin,u8 type){
-	if ((reg == PORTA) & (pin == 13 | pin == 14 | pin ==15)){
+	if ((reg == PORTA) && (pin == 13 || pin == 14 || pin ==15)){
 	}
-	if ((reg == PORTB) & (pin == 4 | pin ==3)){
+	else if ((reg == PORTB) && (pin == 4 || pin ==3)){
 	}
+	else {
 	if (type == GPIO_OUTPUT_PUSHPULL){
 		switch(reg){
 		case PORTA:
@@ -65,14 +69,16 @@ void GPIO_SetOutputType(u8 reg,u8 pin,u8 type){
 			break;
 		}
 	}
+	}
 }
 
 
 void GPIO_SetPullType(u8 reg ,u8 pin ,u8 mode){
-	if ((reg == PORTA) & (pin == 13 | pin == 14 | pin ==15)){
+	if ((reg == PORTA) && (pin == 13 || pin == 14 || pin ==15)){
 	}
-	if ((reg == PORTB) & (pin == 4 | pin ==3)){
+	else if ((reg == PORTB) && (pin == 4 || pin ==3)){
 	}
+	else {
 	switch(reg){
 	case PORTA:
 		GPIO_PORTA->PUPDR &= ~(0b11 << (pin * 2));
@@ -89,13 +95,15 @@ void GPIO_SetPullType(u8 reg ,u8 pin ,u8 mode){
 	default:
 		break;
 	}
+	}
 }
 
 void GPIO_SetOutputSpeed(u8 reg ,u8 pin ,u8 speed){
-	if ((reg == PORTA) & (pin == 13 | pin == 14 | pin ==15)){
+	if ((reg == PORTA) && (pin == 13 || pin == 14 || pin ==15)){
 	}
-	if ((reg == PORTB) & (pin == 4 | pin ==3)){
+	else if ((reg == PORTB) && (pin == 4 || pin ==3)){
 	}
+	else {
 	switch(reg){
 	case PORTA:
 		GPIO_PORTA->OSPEEDR &= ~(0b11 << (pin * 2));
@@ -112,51 +120,56 @@ void GPIO_SetOutputSpeed(u8 reg ,u8 pin ,u8 speed){
 	default:
 		break;
 	}
+	}
 
 }
 
 void GPIO_DigitalWrite(u8 reg, u8 pin, u8 state) {
-	if ((reg == PORTA) & (pin == 13 | pin == 14 | pin ==15)){
+	if ((reg == PORTA) && (pin == 13 || pin == 14 || pin ==15)){
 	}
-	if ((reg == PORTB) & (pin == 4 | pin ==3)){
+	else if ((reg == PORTB) && (pin == 4 || pin ==3)){
 	}
+	else {
+
 	switch (reg) {
 		case PORTA:
 			if(state==LOW){
-				set_bit(GPIO_PORTA->BSRR,pin+15);
+				clear_bit(GPIO_PORTA->ODR,pin);
 			}
 			else if(state==HIGH){
-				set_bit(GPIO_PORTA->BSRR,pin);
+				set_bit(GPIO_PORTA->ODR,pin);
 			}
 			break;
 		case PORTB:
 			if(state==LOW){
-				set_bit(GPIO_PORTB->BSRR,pin+15);
+				clear_bit(GPIO_PORTB->ODR,pin);
 			}
 			else if(state==HIGH){
-				set_bit(GPIO_PORTB->BSRR,pin);
+				set_bit(GPIO_PORTB->ODR,pin);
 			}
 			break;
 		case PORTC:
 			if(state==LOW){
-				set_bit(GPIO_PORTC->BSRR,pin+15);
+				clear_bit(GPIO_PORTC->ODR,pin);
 			}
 			else if(state==HIGH){
-				set_bit(GPIO_PORTC->BSRR,pin);
+				set_bit(GPIO_PORTC->ODR,pin);
 			}
 			break;
 		default:
 			break;		
 	}
+	}
 }
 
 u8 GPIO_DigitalRead(u8 reg,u8 pin){
-	if ((reg == PORTA) & (pin == 13 | pin == 14 | pin ==15)){
+	if ((reg == PORTA) && (pin == 13 || pin == 14 || pin ==15)){
 		return ERROR;
 	}
-	if ((reg == PORTB) & (pin == 4 | pin ==3)){
+	else if ((reg == PORTB) && (pin == 4 || pin ==3)){
 		return ERROR;
 	}
+	else {
 	switch (reg){
 	case PORTA:
 		return get_bit(GPIO_PORTA->IDR,pin);
@@ -170,6 +183,7 @@ u8 GPIO_DigitalRead(u8 reg,u8 pin){
 	default:
 		return ERROR;
 		break;
+	}
 	}
 }
 

@@ -68,6 +68,34 @@ GPIO_PINConfig PB2 = {
 	0b0000
 };
 
+GPIO_PINConfig PB7 = {
+	PORTB,
+	7,
+	GPIO_OUTPUT,
+	GPIO_OUTPUT_PUSHPULL,
+	MEDIUM_SPEED,
+	NOPULL,
+	0b0000
+};
+GPIO_PINConfig PB8 = {
+	PORTB,
+	8,
+	GPIO_OUTPUT,
+	GPIO_OUTPUT_PUSHPULL,
+	MEDIUM_SPEED,
+	NOPULL,
+	0b0000
+};
+GPIO_PINConfig PB9 = {
+	PORTB,
+	9,
+	GPIO_OUTPUT,
+	GPIO_OUTPUT_PUSHPULL,
+	MEDIUM_SPEED,
+	NOPULL,
+	0b0000
+};
+
 #define REDLED                        0
 #define YELLOWLED                     1
 #define GREENLED                      2
@@ -76,32 +104,35 @@ GPIO_PINConfig PB2 = {
 void setup(){
 	RCC_Init();
 	RCC_Enable(RCC_AHB1,RCC_GPIOA);
+	RCC_Enable(RCC_AHB1, RCC_GPIOB);
 	GPIO_Init(&PB1);
 	GPIO_Init(&PB2);
 	GPIO_Init(&PB0);
+	GPIO_Init(&PB7);
+	GPIO_Init(&PB8);
+	GPIO_Init(&PB9);
 }
 void loop(){
-	GPIO_DigitalWrite(PORTA,2,HIGH);
-
-	GPIO_DigitalWrite(PORTA,0,HIGH);
-	GPIO_DigitalWrite(PORTA,2,HIGH);
+	GPIO_DigitalWrite(PORTB,7,HIGH);
 	delay_Ms(2000);
-	GPIO_DigitalWrite(PORTA,1,HIGH);
-	GPIO_DigitalWrite(PORTA,0,LOW);
-	GPIO_DigitalWrite(PORTA,1,HIGH);
+	GPIO_DigitalWrite(PORTB,7,LOW);
+	GPIO_DigitalWrite(PORTB,8,HIGH);
 	delay_Ms(2000);
-	GPIO_DigitalWrite(PORTA,1,LOW);
-	GPIO_DigitalWrite(PORTA,2,HIGH);
+	GPIO_DigitalWrite(PORTB,8,LOW);
+	GPIO_DigitalWrite(PORTB,9,HIGH);
 	delay_Ms(2000);
-	GPIO_DigitalWrite(PORTA,2,LOW);
+	GPIO_DigitalWrite(PORTB,9,LOW);
 }
 
 int main(){
 	setup();
-	GPIO_DigitalWrite(PORTB,2,HIGH);
-	GPIO_DigitalWrite(PORTB,1,HIGH);
-	GPIO_DigitalWrite(PORTB,0,HIGH);
-
+//	GPIO_DigitalWrite(PORTB,7,HIGH);
+//	GPIO_DigitalWrite(PORTB,1,HIGH);
+//	GPIO_DigitalWrite(PORTB,2,HIGH);
+//	GPIO_DigitalWrite(PORTB,0,HIGH);
+	while(1){
+		loop();
+	}
 }
 
 
